@@ -160,3 +160,5 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 .card h3,.card p{overflow-wrap:break-word;word-break:normal}
 
 .fl{opacity:1}
+
+@keyframes rise{0%{transform:translateY(660px) rotate(var(--r)) scale(.85);opacity:0}5%{opacity:1}25%{transform:translateY(200px) rotate(calc(var(--r)*-.5)) scale(1)}44%{opacity:1}50%{transform:translateY(-260px) rotate(var(--r)) scale(1.06);opacity:0}100%{transform:translateY(-260px);opacity:0}}
