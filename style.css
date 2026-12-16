@@ -129,3 +129,20 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 
 .aura{background:radial-gradient(ellipse at 50% 45%,#8a3fe0aa 0%,#5b1fa066 35%,#2a0d5033 55%,transparent 72%)!important;filter:blur(18px)}
 .anacut img{filter:brightness(.92) contrast(1.05)}
+
+.cosmos{position:absolute;left:50%;top:50%;width:1000px;height:1000px;transform:translate(-50%,-50%);pointer-events:none;opacity:.7}
+.sun{position:absolute;left:50%;top:50%;width:150px;height:150px;margin:-75px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd08a,#f7931e 40%,#e0309a 75%,#7b2fbe);box-shadow:0 0 90px 30px #e0309a55;animation:sunpulse 5s ease-in-out infinite}
+@keyframes sunpulse{50%{transform:scale(1.12);box-shadow:0 0 130px 50px #e0309a66}}
+.orbit{position:absolute;left:50%;top:50%;border:1px solid #ffffff22;border-radius:50%;animation:orbitspin linear infinite}
+.o-a{width:380px;height:380px;margin:-190px;animation-duration:14s}
+.o-b{width:560px;height:560px;margin:-280px;animation-duration:24s;animation-direction:reverse}
+.o-c{width:780px;height:780px;margin:-390px;animation-duration:38s}
+.o-d{width:1000px;height:1000px;margin:-500px;animation-duration:54s;animation-direction:reverse}
+@keyframes orbitspin{to{transform:rotate(360deg)}}
+.pl{position:absolute;border-radius:50%;top:50%;left:0;transform:translate(-50%,-50%)}
+.p1{width:30px;height:30px;background:radial-gradient(circle at 35% 30%,#fff,#f7931e 50%,#7a3a00);box-shadow:0 0 18px #f7931e88}
+.p2{width:46px;height:46px;background:radial-gradient(circle at 35% 30%,#fff,#e0309a 55%,#4a0d33);box-shadow:0 0 22px #e0309a88}
+.p3{width:64px;height:64px;background:radial-gradient(circle at 35% 30%,#e8d2ff,#7b2fbe 55%,#1c0836);box-shadow:0 0 26px #7b2fbe99}
+.p3.ringed::after{content:"";position:absolute;left:-40%;right:-40%;top:38%;bottom:38%;border:3px solid #ffffff88;border-radius:50%;transform:rotate(-18deg)}
+.p4{width:22px;height:22px;background:radial-gradient(circle at 35% 30%,#fff,#9ad0ff 55%,#12304f);box-shadow:0 0 14px #9ad0ff88}
+@media(max-width:700px){.cosmos{transform:translate(-50%,-50%) scale(.6)}}
