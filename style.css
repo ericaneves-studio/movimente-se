@@ -141,7 +141,9 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 @keyframes twk{from{opacity:.25}to{opacity:1}}
 .sh{position:absolute;display:block;opacity:.9;animation:shfloat var(--d) ease-in-out infinite alternate}
 @keyframes shfloat{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
-.planet{position:absolute;right:-12%;bottom:-38%;width:min(640px,75vw);aspect-ratio:1;border-radius:50%;background:url(img/earth.webp) 0 0/200% 100%;filter:saturate(.2) brightness(.45) hue-rotate(250deg);animation:eturn 120s linear infinite}
-.planet::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 25% 25%,#c14fe033,#1a0a2a99 45%,#000 80%);box-shadow:inset 18px 14px 40px #d070ff88,inset 4px 4px 10px #ff7ac8aa,0 0 90px 14px #b13fe055}
+
+.planet{position:absolute;right:-14%;bottom:-42%;width:min(620px,72vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 28% 25%,#2a1040 0%,#0d0516 55%,#020104 100%);box-shadow:inset 22px 16px 50px #c040ff99,inset 6px 5px 14px #ff6ac8cc,inset -30px -30px 80px #000,0 0 110px 16px #a02fd855;animation:pbob 14s ease-in-out infinite alternate}
+.planet::after{content:"";position:absolute;inset:0;border-radius:50%;background:url(img/earth.webp) 0 0/200% 100%;opacity:.22;mix-blend-mode:screen;filter:hue-rotate(230deg) saturate(.8);animation:eturn 140s linear infinite}
+@keyframes pbob{to{transform:translate(-14px,-10px) rotate(2deg)}}
 @keyframes eturn{to{background-position:200% 0}}
 @media(max-width:700px){.planet{right:-40%;bottom:-20%;width:100vw}}
