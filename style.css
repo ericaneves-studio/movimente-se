@@ -75,7 +75,7 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 .anacut{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
 .anacut img{position:relative;z-index:2;height:min(600px,74vh);width:auto;max-width:100%;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 18%);mask-image:linear-gradient(0deg,transparent 0,#000 18%);animation:floaty 6s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-10px)}}
 .anacut .s3{top:40%;left:2%;font-size:1.4rem;color:#fff;animation-delay:.6s}.anacut .star{z-index:3}
-.sp figcaption em{display:block;font-style:normal;font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--org);margin-top:2px}
+.sp figcaption em{display:block;font-style:normal;font-size:.56rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--org);margin-top:2px}
 @media(max-width:800px){.grid.feat{grid-template-columns:repeat(2,1fr)}.anacut{min-height:420px}.anacut img{height:420px}}
 
 .aura{position:absolute;bottom:0;left:50%;width:95%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#e0309a55 0%,#7b2fbe33 38%,transparent 68%);animation:pulse 5s ease-in-out infinite}
