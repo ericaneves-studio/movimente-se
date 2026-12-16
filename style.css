@@ -91,3 +91,8 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 .cta .btn.wa:hover,.cta .btn.wa:active{background:linear-gradient(100deg,#25d366,#128c7e);box-shadow:0 14px 40px #25d36666}
 .cta .btn.ig:hover,.cta .btn.ig:active,.cta .btn.ig:focus{background:linear-gradient(100deg,#7b2fbe,#c13584);border-color:transparent;color:#fff;box-shadow:0 14px 40px #7b2fbe88}
 .cta .btn.em:hover,.cta .btn.em:active{background:linear-gradient(100deg,#f7931e,#e0309a);border-color:transparent;box-shadow:0 14px 40px #f7931e66}
+
+.faces{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 14px;max-width:1080px;margin:34px auto 0;padding:0 4vw}
+.faces .av{width:112px;animation:bob2 5.5s ease-in-out infinite}.faces .av:nth-child(3n){animation-delay:-1.8s}.faces .av:nth-child(3n+1){animation-delay:-3.6s}.faces .av:hover{animation-play-state:paused}
+@keyframes bob2{50%{transform:translateY(-7px)}}
+@media(max-width:560px){.faces .av{width:30%}.faces .av img{width:78px;height:78px}}
