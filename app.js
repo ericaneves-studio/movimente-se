@@ -22,4 +22,5 @@ function show(b){all('#thumbs button').forEach(x=>x.classList.remove('on'));b.cl
  else{pl.innerHTML=`<video id="vid" controls playsinline preload="none" poster="video/${n}.jpg" src="video/${n}.mp4"><track kind="captions" srclang="pt" label="Português" src="video/${n}.vtt" default></video>`;const v=$('#vid');if(b.dataset.auto){v.load();v.play().catch(()=>{})}}
  who.innerHTML=`<b>${b.dataset.name}</b><span>"${b.dataset.q}"</span>`}
 all('#thumbs button').forEach(b=>b.onclick=()=>{b.dataset.auto=1;show(b)});
+show($('#thumbs .on'));
 })();
