@@ -73,9 +73,11 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 @media(max-width:800px){.hero-bg img{object-position:62% 12%}.hero-shade{background:linear-gradient(0deg,#0d0b10 6%,#0d0b10cc 34%,transparent 62%),radial-gradient(circle at 90% 0%,#7b2fbe55,transparent 45%)}.hero{align-items:flex-end}}
 
 .anacut{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:520px}
-.anacut img{position:relative;z-index:2;height:min(600px,74vh);width:auto;max-width:100%;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 18%);mask-image:linear-gradient(0deg,transparent 0,#000 18%);filter:drop-shadow(0 20px 40px #000a) drop-shadow(0 0 30px #e0309a55)}
-.halo{position:absolute;bottom:4%;width:92%;aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#f7931e66,#e0309a88,#7b2fbe88,#f7931e66);filter:blur(60px);animation:spin 16s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
-.ring{position:absolute;bottom:8%;width:78%;aspect-ratio:1;border-radius:50%;border:1.5px solid #ffffff2e;box-shadow:inset 0 0 60px #e0309a30}
+.anacut img{position:relative;z-index:2;height:min(600px,74vh);width:auto;max-width:100%;object-fit:cover;object-position:top;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 18%);mask-image:linear-gradient(0deg,transparent 0,#000 18%);animation:floaty 6s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-10px)}}
 .anacut .s3{top:40%;left:2%;font-size:1.4rem;color:#fff;animation-delay:.6s}.anacut .star{z-index:3}
 .sp figcaption em{display:block;font-style:normal;font-size:.62rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--org);margin-top:2px}
 @media(max-width:800px){.grid.feat{grid-template-columns:repeat(2,1fr)}.anacut{min-height:420px}.anacut img{height:420px}}
+
+.aura{position:absolute;bottom:0;left:50%;width:95%;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,#e0309a55 0%,#7b2fbe33 38%,transparent 68%);animation:pulse 5s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:translateX(-50%) scale(1.08)}}
+.anacut .s4{top:8%;left:18%;font-size:1rem;color:var(--org);animation-delay:1.7s}.anacut .s5{bottom:30%;right:2%;font-size:1.2rem;color:#fff;animation-delay:.9s}

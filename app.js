@@ -9,12 +9,16 @@ const sp=$('#sparks'),sx=sp.getContext('2d');let P=[];
 function rs(){sp.width=sp.offsetWidth;sp.height=sp.offsetHeight;P=Array.from({length:70},()=>({x:Math.random()*sp.width,y:Math.random()*sp.height,r:Math.random()*2+.5,v:Math.random()*.5+.15,h:Math.random()<.5?32:322}))}
 rs();addEventListener('resize',rs);
 (function a(){sx.clearRect(0,0,sp.width,sp.height);P.forEach(p=>{p.y-=p.v;if(p.y<-5){p.y=sp.height+5;p.x=Math.random()*sp.width}sx.fillStyle=`hsla(${p.h},95%,65%,${.35+.4*Math.sin(p.y/40)})`;sx.beginPath();sx.arc(p.x,p.y,p.r,0,7);sx.fill()});requestAnimationFrame(a)})();
-// inércia -> movimento (partículas aceleram conforme a rolagem)
-const ic=$('#inertia'),ix=ic.getContext('2d');let D=[],prog=0;
-function ri(){ic.width=ic.offsetWidth;ic.height=ic.offsetHeight;D=Array.from({length:90},()=>({x:Math.random()*ic.width,y:Math.random()*ic.height,r:Math.random()*3+1.5,a:Math.random()*6.28,c:['#f7931e','#e0309a','#7b2fbe'][Math.random()*3|0]}))}
+// galáxia: estrelas giram e aceleram conforme a rolagem
+const ic=$('#inertia'),ix=ic.getContext('2d');let S=[],W=0,H=0,rot=0,vel=0,lastY=scrollY,sh=[];
+function ri(){W=ic.width=ic.offsetWidth;H=ic.height=ic.offsetHeight;const R=Math.hypot(W,H)*.55;S=Array.from({length:520},()=>{const r=Math.pow(Math.random(),1.5)*R,arm=(Math.random()*3|0)*2.094;return{r,a:arm+r*.0045+(Math.random()-.5)*.7,z:Math.random()*1.6+.3,c:['#ffffff','#ffd9a8','#ff8ccf','#b58cff'][Math.random()*4|0],t:Math.random()*6.28,big:Math.random()<.05}})}
 ri();addEventListener('resize',ri);
-addEventListener('scroll',()=>{const r=$('#oque').getBoundingClientRect();prog=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.6)))},{passive:true});
-(function b(){ix.clearRect(0,0,ic.width,ic.height);const sp=Math.max(0,prog-.15)*4;D.forEach(d=>{d.x+=Math.cos(d.a)*sp;d.y+=Math.sin(d.a)*sp;d.a+=.01*sp;if(d.x<0)d.x=ic.width;if(d.x>ic.width)d.x=0;if(d.y<0)d.y=ic.height;if(d.y>ic.height)d.y=0;ix.globalAlpha=.55;ix.fillStyle=d.c;ix.shadowColor=d.c;ix.shadowBlur=14;ix.beginPath();ix.arc(d.x,d.y,d.r,0,7);ix.fill();if(sp>.5){ix.globalAlpha=.25;ix.strokeStyle=d.c;ix.lineWidth=d.r;ix.beginPath();ix.moveTo(d.x,d.y);ix.lineTo(d.x-Math.cos(d.a)*sp*7,d.y-Math.sin(d.a)*sp*7);ix.stroke()}});requestAnimationFrame(b)})();
+addEventListener('scroll',()=>{const d=Math.abs(scrollY-lastY);lastY=scrollY;vel=Math.min(.06,vel+d*.0004);if(d>25&&Math.random()<.5&&sh.length<4)sh.push({x:Math.random()*W,y:Math.random()*H*.5,l:0})},{passive:true});
+function star(x,y,r){ix.beginPath();ix.moveTo(x,y-r*3);ix.quadraticCurveTo(x,y,x+r*3,y);ix.quadraticCurveTo(x,y,x,y+r*3);ix.quadraticCurveTo(x,y,x-r*3,y);ix.quadraticCurveTo(x,y,x,y-r*3);ix.fill()}
+(function b(){ix.clearRect(0,0,W,H);vel*=.96;rot+=.0006+vel;const cx=W*.5,cy=H*.5,g=ix.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*.5);g.addColorStop(0,'#e0309a2e');g.addColorStop(.5,'#7b2fbe18');g.addColorStop(1,'transparent');ix.fillStyle=g;ix.fillRect(0,0,W,H);
+ const now=performance.now()/1000;S.forEach(s=>{const a=s.a+rot*(1.6-Math.min(1.2,s.r/900));const x=cx+Math.cos(a)*s.r*1.15,y=cy+Math.sin(a)*s.r*.62;const tw=.45+.55*Math.abs(Math.sin(now*1.3+s.t));ix.globalAlpha=tw*(s.big?1:.8);ix.fillStyle=s.c;if(s.big){ix.shadowColor=s.c;ix.shadowBlur=14;star(x,y,s.z*1.6);ix.shadowBlur=0}else{ix.beginPath();ix.arc(x,y,s.z,0,7);ix.fill()}});
+ ix.globalAlpha=1;sh=sh.filter(m=>{m.l+=14;m.x+=11;m.y+=6;const gr=ix.createLinearGradient(m.x,m.y,m.x-m.l*.9,m.y-m.l*.5);gr.addColorStop(0,'#fff');gr.addColorStop(1,'transparent');ix.strokeStyle=gr;ix.lineWidth=2;ix.beginPath();ix.moveTo(m.x,m.y);ix.lineTo(m.x-m.l*.9,m.y-m.l*.5);ix.stroke();return m.l<260});
+ requestAnimationFrame(b)})();
 // texto cinético: palavras acendem conforme a rolagem
 const KW=all('.kin');function kin(){KW.forEach(p=>{const r=p.getBoundingClientRect(),ws=[...p.querySelectorAll('.w')];const pr=Math.min(1,Math.max(0,(innerHeight*.88-r.top)/(r.height+innerHeight*.25)));const n=Math.round(pr*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))})}
 addEventListener('scroll',kin,{passive:true});addEventListener('resize',kin);kin();
