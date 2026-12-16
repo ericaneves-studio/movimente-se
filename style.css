@@ -39,7 +39,7 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 .card:hover{transform:translateY(-8px);box-shadow:0 24px 60px #e0309a30;border-color:#e0309a88}.card i{font-style:normal;color:var(--mag);font-size:1.6rem}.card h3{font-family:"Cormorant Garamond",serif;font-size:1.7rem;margin:6px 0;color:#fff}
 .stage{margin-top:40px}.player{position:relative;border-radius:20px;overflow:hidden;box-shadow:0 30px 80px #e0309a33;background:#000;aspect-ratio:16/9}.player video,.player iframe{width:100%;height:100%;display:block;background:#000;border:0}
 .who{margin-top:18px;text-align:center}.who b{display:block;font-family:"Cormorant Garamond",serif;font-size:1.9rem;font-weight:600}.who span{font-style:italic;opacity:.8}
-.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}@media(min-width:900px){.thumbs{grid-template-columns:repeat(6,1fr)}}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:28px}
 .thumbs button{all:unset;cursor:pointer;position:relative;border-radius:14px;overflow:hidden;opacity:.55;transition:.3s;outline:2px solid transparent}.thumbs button:hover,.thumbs button.on{opacity:1;outline-color:var(--mag)}
 .thumbs img{aspect-ratio:16/9;object-fit:cover;width:100%}.thumbs span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 8px;font-size:.74rem;font-weight:600;background:linear-gradient(transparent,#000d);text-align:center}
 .marquee{overflow:hidden;margin:34px 0 0}.track{display:flex;gap:16px;width:max-content;animation:slide 90s linear infinite}.track.rev{animation-direction:reverse;animation-duration:110s}.marquee:hover .track{animation-play-state:paused}
