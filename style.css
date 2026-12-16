@@ -98,3 +98,24 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 @media(max-width:560px){.faces .av{width:30%}.faces .av img{width:78px;height:78px}}
 
 .moment{margin:40px auto 0;max-width:1000px;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 80px #000a}.moment img{width:100%;display:block;aspect-ratio:3/2;object-fit:cover}.moment figcaption{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 18px;text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.3rem;background:linear-gradient(transparent,#000d)}
+
+.ring3d{perspective:1400px;height:340px;margin:50px auto 20px;max-width:1100px;overflow:hidden}
+.ring{position:relative;width:260px;height:180px;margin:60px auto 0;transform-style:preserve-3d;animation:spin3d 60s linear infinite}
+.ring3d:hover .ring{animation-play-state:paused}
+.ph{position:absolute;inset:0;transform:rotateY(calc(var(--i)*30deg)) translateZ(520px);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #000b;backface-visibility:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes spin3d{to{transform:rotateY(-360deg)}}
+@media(max-width:700px){.ring3d{height:250px}.ring{width:170px;height:120px;margin-top:50px}.ph{transform:rotateY(calc(var(--i)*30deg)) translateZ(340px)}}
+#valores{position:relative;overflow:hidden}#valores .wrap{position:relative;z-index:1}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none}
+.o1{width:340px;height:340px;background:#f7931e;top:-80px;left:-80px;animation:orb1 14s ease-in-out infinite alternate}
+.o2{width:380px;height:380px;background:#e0309a;top:30%;right:-120px;animation:orb1 17s ease-in-out infinite alternate-reverse}
+.o3{width:300px;height:300px;background:#7b2fbe;bottom:-80px;left:35%;animation:orb1 19s ease-in-out infinite alternate}
+@keyframes orb1{to{transform:translate(90px,60px) scale(1.25)}}
+.card{position:relative;animation:cardfloat 6s ease-in-out infinite}.card.d1{animation-delay:-1.5s}.card.d2{animation-delay:-3s}.card.d3{animation-delay:-4.5s}
+@keyframes cardfloat{50%{translate:0 -9px}}
+.card i{display:inline-block;animation:spinstar 5s linear infinite}
+@keyframes spinstar{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.35)}100%{transform:rotate(360deg) scale(1)}}
+.card::after{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:conic-gradient(from var(--a,0deg),transparent 0 70%,#f7931e,#e0309a,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rotb 5s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes rotb{to{--a:360deg}}
