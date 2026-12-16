@@ -13,8 +13,11 @@ rs();addEventListener('resize',rs);
 const ic=$('#inertia'),ix=ic.getContext('2d');let D=[],prog=0;
 function ri(){ic.width=ic.offsetWidth;ic.height=ic.offsetHeight;D=Array.from({length:90},()=>({x:Math.random()*ic.width,y:Math.random()*ic.height,r:Math.random()*3+1.5,a:Math.random()*6.28,c:['#f7931e','#e0309a','#7b2fbe'][Math.random()*3|0]}))}
 ri();addEventListener('resize',ri);
-addEventListener('scroll',()=>{const r=$('#movimento').getBoundingClientRect();prog=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.6)))},{passive:true});
+addEventListener('scroll',()=>{const r=$('#oque').getBoundingClientRect();prog=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height*.6)))},{passive:true});
 (function b(){ix.clearRect(0,0,ic.width,ic.height);const sp=Math.max(0,prog-.15)*4;D.forEach(d=>{d.x+=Math.cos(d.a)*sp;d.y+=Math.sin(d.a)*sp;d.a+=.01*sp;if(d.x<0)d.x=ic.width;if(d.x>ic.width)d.x=0;if(d.y<0)d.y=ic.height;if(d.y>ic.height)d.y=0;ix.globalAlpha=.55;ix.fillStyle=d.c;ix.shadowColor=d.c;ix.shadowBlur=14;ix.beginPath();ix.arc(d.x,d.y,d.r,0,7);ix.fill();if(sp>.5){ix.globalAlpha=.25;ix.strokeStyle=d.c;ix.lineWidth=d.r;ix.beginPath();ix.moveTo(d.x,d.y);ix.lineTo(d.x-Math.cos(d.a)*sp*7,d.y-Math.sin(d.a)*sp*7);ix.stroke()}});requestAnimationFrame(b)})();
+// texto cinético: palavras acendem conforme a rolagem
+const KW=all('.kin');function kin(){KW.forEach(p=>{const r=p.getBoundingClientRect(),ws=[...p.querySelectorAll('.w')];const pr=Math.min(1,Math.max(0,(innerHeight*.88-r.top)/(r.height+innerHeight*.25)));const n=Math.round(pr*ws.length);ws.forEach((w,i)=>w.classList.toggle('on',i<n))})}
+addEventListener('scroll',kin,{passive:true});addEventListener('resize',kin);kin();
 // depoimentos (YouTube quando data-yt tiver o ID; senão, vídeo leve do próprio site)
 const pl=$('#player'),who=$('#who');
 function show(b){all('#thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const n=b.dataset.v,yt=b.dataset.yt;
