@@ -147,3 +147,14 @@ blockquote{margin-top:30px;font-family:"Cormorant Garamond",serif;font-style:ita
 @keyframes pbob{to{transform:translate(-14px,-10px) rotate(2deg)}}
 @keyframes eturn{to{background-position:200% 0}}
 @media(max-width:700px){.planet{right:-40%;bottom:-20%;width:100vw}}
+
+/* v33: remove efeitos pesados que renderizavam em blocos */
+.orb{filter:none!important;opacity:1!important;background:radial-gradient(circle,#e0309a40 0%,#7b2fbe22 40%,transparent 70%)!important}
+.o1{background:radial-gradient(circle,#f7931e40 0%,#f7931e14 40%,transparent 70%)!important}
+.o3{background:radial-gradient(circle,#7b2fbe50 0%,#7b2fbe18 40%,transparent 70%)!important}
+.card{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:linear-gradient(160deg,#241c30,#17121f)!important;min-width:0}
+.card::after{display:none!important}
+.card{animation:cardfloat 7s ease-in-out infinite;will-change:auto}
+.aura{filter:none!important}
+.cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))!important}
+.card h3,.card p{overflow-wrap:break-word;word-break:normal}
