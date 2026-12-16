@@ -18,7 +18,7 @@ addEventListener('scroll',()=>{const r=$('#movimento').getBoundingClientRect();p
 // depoimentos (YouTube quando data-yt tiver o ID; senão, vídeo leve do próprio site)
 const pl=$('#player'),who=$('#who');
 function show(b){all('#thumbs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');const n=b.dataset.v,yt=b.dataset.yt;
- if(yt){pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0&modestbranding=1&cc_load_policy=1&hl=pt" title="${b.dataset.name}" allow="accelerometer;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`}
+ if(yt){pl.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?rel=0&modestbranding=1&cc_load_policy=1&hl=pt${b.dataset.start?`&start=${b.dataset.start}&end=${b.dataset.end}`:''}" title="${b.dataset.name}" allow="accelerometer;autoplay;encrypted-media;picture-in-picture;fullscreen" allowfullscreen loading="lazy"></iframe>`}
  else{pl.innerHTML=`<video id="vid" controls playsinline preload="none" poster="video/${n}.jpg" src="video/${n}.mp4"><track kind="captions" srclang="pt" label="Português" src="video/${n}.vtt" default></video>`;const v=$('#vid');if(b.dataset.auto){v.load();v.play().catch(()=>{})}}
  who.innerHTML=`<b>${b.dataset.name}</b><span>"${b.dataset.q}"</span>`}
 all('#thumbs button').forEach(b=>b.onclick=()=>{b.dataset.auto=1;show(b)});
