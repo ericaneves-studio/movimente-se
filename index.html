@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Movimente-se · Crie Oportunidades · Proposta Comercial</title>
+<meta name="description" content="Movimente-se: uma imersão de fé e ação com Ana Maura. Conheça a proposta, veja depoimentos e fotos do movimento.">
+<meta property="og:title" content="Movimente-se · Crie Oportunidades">
+<meta property="og:description" content="Uma chamada à ação. Conheça a proposta comercial do Movimente-se.">
+<meta property="og:image" content="img/ev_palco_logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress"><i id="bar"></i></div>
+<header class="top"><img src="img/logo.png" alt="Movimente-se"><span>Proposta Comercial</span></header>
+
+<section class="hero" id="inicio">
+  <div class="slides" aria-hidden="true">
+    <div style="background-image:url(img/ev_plateia_danca.webp)"></div>
+    <div style="background-image:url(img/kit_ana_cantando.webp)"></div>
+    <div style="background-image:url(img/ev_ana_palco_1.webp)"></div>
+    <div style="background-image:url(img/ev_plateia_danca2.webp)"></div>
+  </div>
+  <canvas id="sparks"></canvas>
+  <div class="hero-in">
+    <p class="kicker">Imersão</p>
+    <h1><img src="img/logo.png" alt="Movimente-se"></h1>
+    <p class="place">Alphaville · SP</p>
+    <a class="btn" href="#depoimentos">Ver depoimentos</a>
+  </div>
+  <a class="scroll" href="#ana" aria-label="Descer">↓</a>
+</section>
+
+<section class="sec" id="ana">
+  <div class="wrap two">
+    <figure class="photo reveal"><img src="img/kit_ana_corredor.webp" alt="Ana Maura caminhando" loading="lazy"><i class="star s1">✦</i><i class="star s2">✦</i></figure>
+    <div class="reveal d1">
+      <p class="kicker">Olá</p>
+      <h2>Me chamo <em>Ana Maura</em></h2>
+      <p>Geradora de conteúdo que ativa identidade e propósito. Cantora, compositora, escritora, palestrante, professora e ministra de louvor.</p>
+      <p>Formada em Física, com pós-graduação em Ensino de Química, e casada há 20 anos com Jansy Luiz. Mãe de Anna Yasmym e Maria Fernanda.</p>
+      <ul class="stats">
+        <li><b data-n="2">0</b><span>álbuns</span></li>
+        <li><b data-n="20">0</b><span>anos de casamento</span></li>
+        <li><b data-n="2">0</b><span>filhas</span></li>
+      </ul>
+      <p class="tags"><span>1º álbum · Vou prosseguir</span><span>2º álbum · Gratidão</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark phys" id="movimento">
+  <canvas id="inertia"></canvas>
+  <div class="wrap center reveal">
+    <p class="kicker">Uma chamada à ação</p>
+    <h2>Da inércia ao <em>movimento</em></h2>
+    <p class="big">Na Física, um corpo parado só se move quando uma força age sobre ele. Na vida, é igual: fé sem ação fica parada.</p>
+    <blockquote>"Estes sinais acompanharão aqueles que crerem."<cite>Marcos 16:17</cite></blockquote>
+  </div>
+</section>
+
+<section class="sec" id="valores">
+  <div class="wrap">
+    <div class="center reveal"><p class="kicker">Visão e valores</p><h2>O que nos <em>move</em></h2></div>
+    <div class="cards">
+      <article class="card reveal"><i>✦</i><h3>Fé e ação</h3><p>Crer e agir juntos: fé que sai do lugar.</p></article>
+      <article class="card reveal d1"><i>✦</i><h3>Comunidade</h3><p>Pessoas conectadas que crescem umas com as outras.</p></article>
+      <article class="card reveal d2"><i>✦</i><h3>Educação</h3><p>A Física como ponte para entender o movimento da vida.</p></article>
+      <article class="card reveal d3"><i>✦</i><h3>Vencer a inércia</h3><p>Dar o primeiro passo e manter-se em movimento.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="depoimentos">
+  <div class="wrap">
+    <div class="center reveal"><p class="kicker">Depoimentos</p><h2>Quem viveu, <em>conta</em></h2></div>
+    <div class="stage reveal">
+      <div class="player">
+        <video id="vid" controls playsinline preload="none" poster="video/aline.jpg" src="video/aline.mp4"><track id="trk" kind="captions" srclang="pt" label="Português" src="video/aline.vtt" default></video>
+      </div>
+      <div class="who" id="who"><b>Aline Barros</b><span>"Esteja sempre em movimento."</span></div>
+    </div>
+    <div class="thumbs reveal" id="thumbs">
+      <button class="on" data-v="aline" data-name="Aline Barros" data-q="Esteja sempre em movimento."><img src="video/aline.jpg" alt=""><span>Aline Barros</span></button>
+      <button data-v="cleverson" data-name="Cleverson Daleffe" data-q="Quando eu não sei o que fazer, eu preciso me colocar em movimento."><img src="video/cleverson.jpg" alt=""><span>Cleverson Daleffe</span></button>
+      <button data-v="david" data-name="David Marx" data-q="Fluir é menos no campo do ter, mais no campo do ser."><img src="video/david.jpg" alt=""><span>David Marx</span></button>
+      <button data-v="daniel" data-name="Daniel Berg" data-q="Eu realmente senti muita presença de Deus no lugar."><img src="video/daniel.jpg" alt=""><span>Daniel Berg</span></button>
+      <button data-v="edmilson" data-name="Edmilson Moraes" data-q="Que a gente possa levar uma mensagem que agregue para as pessoas."><img src="video/edmilson.jpg" alt=""><span>Edmilson Moraes</span></button>
+      <button data-v="fialho" data-name="Sérgio Fialho" data-q="Você não pode mais viver de condição. Comece a viver de decisão."><img src="video/fialho.jpg" alt=""><span>Sérgio Fialho</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="esperar">
+  <div class="wrap center reveal"><p class="kicker">O que esperar</p><h2>Louvor, palavra e <em>encontro</em></h2></div>
+  <div class="marquee"><div class="track">
+    <img src="img/kit_aline_barros.webp" alt="Aline Barros no palco"><img src="img/kit_daniel_berg.webp" alt="Daniel Berg no palco"><img src="img/ev_ana_palco_2.webp" alt="Ana Maura no palco"><img src="img/kit_plateia_louvor.webp" alt="Plateia em louvor"><img src="img/ev_thayna.webp" alt="Thayna Loiola no palco"><img src="img/ev_simone.webp" alt="Simone Holm no palco"><img src="img/kit_ana_cantando.webp" alt="Ana Maura cantando"><img src="img/ev_plateia_mulheres.webp" alt="Plateia dançando">
+    <img src="img/kit_aline_barros.webp" alt="" aria-hidden="true"><img src="img/kit_daniel_berg.webp" alt="" aria-hidden="true"><img src="img/ev_ana_palco_2.webp" alt="" aria-hidden="true"><img src="img/kit_plateia_louvor.webp" alt="" aria-hidden="true"><img src="img/ev_thayna.webp" alt="" aria-hidden="true"><img src="img/ev_simone.webp" alt="" aria-hidden="true"><img src="img/kit_ana_cantando.webp" alt="" aria-hidden="true"><img src="img/ev_plateia_mulheres.webp" alt="" aria-hidden="true">
+  </div></div>
+  
+</section>
+
+<section class="sec dark" id="palestrantes">
+  <div class="wrap center reveal"><p class="kicker">Palco</p><h2>Quem faz o <em>movimento</em></h2></div>
+  <div class="wrap grid feat">
+<figure class="sp reveal"><img src="img/sp_aline.webp" alt="Aline Barros" loading="lazy"><figcaption>Aline Barros</figcaption></figure>
+<figure class="sp reveal"><img src="img/sp_baby.webp" alt="Baby do Brasil" loading="lazy"><figcaption>Baby do Brasil</figcaption></figure>
+<figure class="sp reveal"><img src="img/sp_sidney.webp" alt="Sidney Conexão" loading="lazy"><figcaption>Sidney Conexão</figcaption></figure>
+<figure class="sp reveal"><img src="img/sp_david.webp" alt="David Marx" loading="lazy"><figcaption>David Marx</figcaption></figure>
+<figure class="sp reveal"><img src="img/sp_danielberg.webp" alt="Daniel Berg" loading="lazy"><figcaption>Daniel Berg</figcaption></figure>
+<figure class="sp reveal"><img src="img/sp_cleverson.webp" alt="Cleverson Daleffe" loading="lazy"><figcaption>Cleverson Daleffe</figcaption></figure>
+  </div>
+  <div class="wrap center reveal"><p class="names2">E também passaram pelo palco: Carlos Mazzei · Elaine Julião · Elisangela Freitas · Fabiana Araújo · Flávio Di Morais · Issao Imamura · Jansy Luiz · João Parra · Leonardo Castelo · Lúcia Mota · Marcelo Markes · Michele Daibert · Nadia Patricio · Nezio Monteiro · Pastor Gilmar · Priscila Santana · Queila Cordeiro · Robson Martins · Simone Holm · Thayná Loiola · Thiago Taveira · Ton Carfi.</p></div>
+</section>
+
+<section class="sec" id="inclusao">
+  <div class="wrap two">
+    <div class="reveal"><p class="kicker">Inclusão e diversidade</p><h2>Cabe <em>todo mundo</em></h2><p>Um movimento aberto, onde cada pessoa encontra o seu lugar. Da plateia ao palco, a ideia é que ninguém fique parado do lado de fora.</p></div>
+    <div class="polas">
+      <figure class="pola p1 reveal"><img src="img/kit_abraco.webp" alt="Abraço na plateia" loading="lazy"></figure>
+      <figure class="pola p2 reveal d1"><img src="img/ev_plateia_danca.webp" alt="Plateia dançando" loading="lazy"></figure>
+      <figure class="pola p3 reveal d2"><img src="img/kit_aline_palco.webp" alt="Aline Barros com a plateia" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec cta" id="contato">
+  <div class="wrap center reveal">
+    <p class="kicker">Vamos juntos?</p>
+    <h2>Seja parte do <em>movimento</em></h2>
+    <p class="big">Fale com a gente e descubra como a sua marca pode se movimentar com o Movimente-se.</p>
+    <div class="btns">
+      <a class="btn" href="https://wa.me/5522999372799" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn ghost" href="https://instagram.com/anamauraoficial" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn ghost" href="mailto:anaadoradora@yahoo.com.br">E-mail</a>
+    </div>
+  </div>
+  <footer>Movimente-se · Crie Oportunidades</footer>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
